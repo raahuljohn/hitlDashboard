@@ -21,9 +21,10 @@ interface Conversation {
 
 interface ConversationDetailsProps {
   conversation: Conversation
+  userName?: string
 }
 
-export const ConversationDetails = ({ conversation }: ConversationDetailsProps) => {
+export const ConversationDetails = ({ conversation, userName }: ConversationDetailsProps) => {
   const [showSystemTags, setShowSystemTags] = useState(false)
 
   const formatDate = (dateStr: string) => {
@@ -45,7 +46,7 @@ export const ConversationDetails = ({ conversation }: ConversationDetailsProps) 
           <User size={12} />
           Requester
         </div>
-        <div className="text-white">{conversation.tags?.userName || conversation.requester?.name || 'User'}</div>
+        <div className="text-white">{userName || 'User'}</div>
         {conversation.tags?.userEmail && (
           <div className="text-gray-400 text-sm">{conversation.tags.userEmail}</div>
         )}

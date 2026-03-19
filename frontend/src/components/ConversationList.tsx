@@ -24,7 +24,7 @@ interface Conversation {
 }
 
 interface ConversationListProps {
-  onSelect: (conversation: Conversation) => void
+  onSelect: (conversation: Conversation, userName?: string) => void
   selectedId?: string
 }
 
@@ -153,13 +153,14 @@ export const ConversationList = ({ onSelect, selectedId }: ConversationListProps
               botpressUserName: botpressUser?.name,
               finalName: botpressUser?.name || tags?.userName || conv.requester?.name || 'User'
             })
+            const displayName = botpressUser?.name || tags?.userName || conv.requester?.name
             return (
               <ConversationItem
                 key={conv.id}
                 conversation={conv}
                 isSelected={selectedId === conv.id}
-                onClick={() => onSelect(conv)}
-                userName={botpressUser?.name}
+                onClick={() => onSelect(conv, displayName)}
+                userName={displayName}
               />
             )
           })

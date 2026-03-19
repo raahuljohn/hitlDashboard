@@ -36,8 +36,14 @@ export const Dashboard = () => {
   const reset = useHITLClientStore((s) => s.reset)
 
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null)
+  const [selectedUserName, setSelectedUserName] = useState<string | undefined>(undefined)
   const [showDetails, setShowDetails] = useState(false)
   const [isUpdating, setIsUpdating] = useState(false)
+
+  const handleSelectConversation = (conversation: Conversation, userName?: string) => {
+    setSelectedConversation(conversation)
+    setSelectedUserName(userName)
+  }
 
   const handleLogout = () => {
     logout()
@@ -161,7 +167,7 @@ export const Dashboard = () => {
       <div className="flex-1 flex overflow-hidden">
         {/* Sidebar - Conversation List */}
         <div className="w-80 flex-shrink-0 border-r border-gray-700">
-          <ConversationList onSelect={setSelectedConversation} selectedId={selectedConversation?.id} />
+          <ConversationList onSelect={handleSelectConversation} selectedId={selectedConversation?.id} />
         </div>
 
         {/* Main - Chat */}
@@ -176,7 +182,7 @@ export const Dashboard = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="text-white font-medium truncate">
-                      {selectedConversation.tags?.userName || selectedConversation.requester?.name || 'User'}
+                      {selectedUserName || 'User'}
                     </div>
                     <div className="text-gray-400 text-sm">
                       {isAssignedToMe ? 'Assigned to you' : selectedConversation.assignee ? 'Assigned' : 'Unassigned'}
@@ -222,7 +228,7 @@ export const Dashboard = () => {
                 {/* Details Panel */}
                 {showDetails && (
                   <div className="w-72 flex-shrink-0 border-l border-gray-700 bg-gray-800 overflow-y-auto">
-                    <ConversationDetails conversation={selectedConversation} />
+                    <ConversationDetails conversation={selectedConversation} userName={selectedUserName} />
                   </div>
                 )}
               </div>
